@@ -314,6 +314,8 @@ html:not([data-theme="day"]) .s.cursor{
   <div class="bar hidden" id="bar">
     <div class="row3">
       <select id="rate" aria-label="Speed">
+        <option value="0.8">0.8x</option>
+        <option value="0.9">0.9x</option>
         <option value="1" selected>1x</option>
         <option value="1.25">1.25x</option>
         <option value="1.5">1.5x</option>
@@ -772,6 +774,7 @@ function speak(i, soft){
   var v = voices[Number(voiceSel.value)];
   if (v){ u.voice = v; u.lang = v.lang; }
   u.rate = Number(rate.value);
+  u.pitch = 0.9;                 // slightly deeper than the default 1, for a calmer tone (some voices ignore it)
   curUtter = u;
   u.onstart = function(){ if (mine === gen) retries = 0; };
   function advance(){
@@ -1327,7 +1330,7 @@ window.addEventListener("beforeunload", function(){ synth.cancel(); });
   if (th) document.documentElement.setAttribute("data-theme", th);
   setThemeIcon();
   var r = recall("rate");
-  if (r && ["1","1.25","1.5"].indexOf(r) !== -1) rate.value = r;
+  if (r && ["0.8","0.9","1","1.25","1.5"].indexOf(r) !== -1) rate.value = r;
 
   /* tidy the address bar after a refresh: drop the throwaway ?_r=… */
   try {
