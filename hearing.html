@@ -774,7 +774,6 @@ function speak(i, soft){
   var v = voices[Number(voiceSel.value)];
   if (v){ u.voice = v; u.lang = v.lang; }
   u.rate = Number(rate.value);
-  u.pitch = 0.9;                 // slightly deeper than the default 1, for a calmer tone (some voices ignore it)
   curUtter = u;
   u.onstart = function(){ if (mine === gen) retries = 0; };
   function advance(){
